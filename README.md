@@ -9,8 +9,15 @@ Lightweight FastAPI + UCI bridge designed to run high-throughput chess engines (
 - Supports both GPU neural-network engines (Lc0 `BT4` / ROCm HIP) and multi-core NNUE engines
 
 ## Usage
-```bash
-pip install -r requirements.txt
-export ENGINE_BIN=/path/to/lc0_or_stockfish
-export ENGINE_THREADS=4
-uvicorn server:app --host 0.0.0.0 --port 8000
+
+    pip install -r requirements.txt
+    export ENGINE_BIN=/path/to/lc0_or_stockfish
+    export ENGINE_THREADS=4
+    uvicorn server:app --host 0.0.0.0 --port 8000
+
+## Endpoints
+- `GET /ping` — Health check & active engine info
+- `GET /start?pos=position+startpos&ms=4000` — Start asynchronous search
+- `GET /status` — Poll live depth, seldepth, NPS, total nodes, and eval
+- `GET /stop` — Stop active search
+- `GET /newgame` — Reset engine hash/tree (`ucinewgame`)
